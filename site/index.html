@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Caliente de Michigan</title>
+  <meta name="description" content="La Caliente de Michigan radio en vivo. Escucha la estacion, revisa programacion y mantente conectado.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="site-bg"></div>
+  <div class="app-shell">
+    <header class="top-actions">
+      <a class="action-pill active" href="#listen">On Air Now</a>
+      <a class="action-pill" href="https://radiostreaming.pro/cp/widgets/player/single/?p=8224" target="_blank" rel="noreferrer">Web Player</a>
+      <a class="action-pill" href="https://tunein.com/radio/La-Caliente-de-Michigan-s274495/?lang=es" target="_blank" rel="noreferrer">TuneIn</a>
+      <a class="action-pill" href="https://www.facebook.com/LaCalientedeMichigan" target="_blank" rel="noreferrer">Facebook</a>
+      <a class="action-pill" href="mailto:lacalientedemichigan@gmail.com">Contact</a>
+    </header>
+
+    <div class="page-grid">
+      <aside class="sidebar">
+        <div class="brand-panel">
+          <div class="brand-logo-wrap">
+            <img class="brand-logo-image" src="./assets/logo-lacaliente.jpg.jpg?v=20260312" alt="Logo de La Caliente de Michigan" onerror="this.style.display='none'; this.nextElementSibling.style.zIndex='1';">
+            <div class="brand-logo-fallback">LC</div>
+          </div>
+          <p class="brand-kicker">Radio Station</p>
+          <h1>La Caliente de Michigan</h1>
+          <p class="brand-copy">Con sabor latino, energia en vivo y una estacion hecha para sonar fuerte en Michigan.</p>
+        </div>
+
+        <nav class="main-nav">
+          <a href="#home">Home</a>
+          <a href="#listen">Listen Live</a>
+          <a href="#shows">Shows</a>
+          <a href="#podcast">Podcast</a>
+          <a href="#fotos">Fotos</a>
+          <a href="#stats">Charts</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
+
+        <div class="download-panel">
+          <p class="panel-label">Listen Everywhere</p>
+          <a class="store-btn" href="https://radiostreaming.pro:7111/stream" target="_blank" rel="noreferrer">Open Stream</a>
+          <a class="store-btn muted" href="https://radiostreaming.pro/cp/widgets/player/single/?p=8224" target="_blank" rel="noreferrer">Full Player</a>
+          <a class="store-btn muted" href="https://tunein.com/radio/La-Caliente-de-Michigan-s274495/?lang=es" target="_blank" rel="noreferrer">Listen on TuneIn</a>
+        </div>
+      </aside>
+
+      <main class="content" id="home">
+        <section class="hero-card">
+          <div class="hero-head">
+            <span class="live-badge">Live Broadcast</span>
+            <div class="hero-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="hero-body">
+          <div class="hero-copy">
+            <p class="section-kicker">Con sabor latino</p>
+            <h2>Escucha La Caliente de Michigan en vivo.</h2>
+            <p>
+              La radio que prende tu dia con musica, actitud y ambiente latino. Subele desde
+              Lansing, Michigan, y conectate con una estacion pensada para sonar grande en web,
+              celular y app.
+            </p>
+            <div class="hero-buttons">
+              <a class="primary-btn" href="#listen">Play Now</a>
+              <a class="secondary-btn" href="#shows">View Shows</a>
+            </div>
+            </div>
+
+            <div class="player-panel" id="listen">
+              <div class="album-art">
+                <div id="sonic_art" class="album-art-image"></div>
+                <div class="album-art-fallback">ON AIR</div>
+              </div>
+              <div class="player-meta">
+                <p class="now-label">Now Streaming</p>
+                <h3>La Caliente de Michigan</h3>
+                <p class="track-copy">Con Orgullo Latino</p>
+                <div class="metadata-card" aria-live="polite">
+                  <p class="metadata-label">Ahora sonando</p>
+                  <div class="metadata-song" id="sonic_title">Cargando metadata...</div>
+                </div>
+                <audio controls preload="none" class="player" id="main-player" autoplay>
+                  <source src="https://radiostreaming.pro:7111/stream" type="audio/mpeg">
+                  Tu navegador no soporta audio HTML5.
+                </audio>
+                <div class="player-links">
+                  <a href="https://radiostreaming.pro/cp/widgets/player/single/?p=8224" target="_blank" rel="noreferrer">Open full player</a>
+                  <a href="https://radiostreaming.pro:7111/stream" target="_blank" rel="noreferrer">Direct stream</a>
+                </div>
+              </div>
+            </div>
+            <div class="dj-widget-card">
+              <p class="section-kicker">Ahora en vivo</p>
+              <h3>Ahora en vivo</h3>
+              <iframe
+                class="dj-widget-frame"
+                src="https://radiostreaming.pro/cp/widgets/dj/?p=8224"
+                title="Widget DJ La Caliente de Michigan"
+                height="160"
+                loading="lazy"
+                scrolling="no">
+              </iframe>
+            </div>
+          </div>
+        </section>
+
+        <section class="ticker-bar">
+          <span class="ticker-label">Latest</span>
+          <div class="ticker-track">
+            <span>La Caliente de Michigan esta transmitiendo en vivo.</span>
+            <span>Player web listo para movil y computadora.</span>
+          </div>
+        </section>
+
+        <section class="card app-downloads" id="apps">
+          <div class="card-head">
+            <p class="section-kicker">Baja nuestra aplicacion</p>
+          </div>
+          <div class="apps-layout">
+            <div>
+              <h3>Escuchanos desde tu telefono</h3>
+              <p>
+                Llevanos para todos lados.
+              </p>
+              <div class="store-badges">
+                <a class="badge app-store-badge" href="https://apps.apple.com/us/app/la-caliente-de-michigan/id6449649744" target="_blank" rel="noreferrer">
+                  <span class="badge-icon apple-icon"></span>
+                  <strong>App Store</strong>
+                </a>
+                <a class="badge play-store-badge" href="https://play.google.com/store/apps/details?id=com.m04f6e07c8544.app&pcampaignid=web_share" target="_blank" rel="noreferrer">
+                  <span class="badge-icon play-icon"></span>
+                  <strong>Google Play</strong>
+                </a>
+                <a class="badge tunein-badge" href="https://tunein.com/radio/La-Caliente-de-Michigan-s274495/?lang=es" target="_blank" rel="noreferrer">
+                  <span class="tunein-wordmark">
+                    <span>TUNE</span>
+                    <span>IN</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+            <div class="apps-note">
+              <div class="apps-message">
+                <span>Musica</span>
+                <span>24 Horas</span>
+                <span>365 Dias</span>
+                <p>De la comunidad para la comunidad.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card news-card" id="noticias">
+          <div class="card-head">
+            <p class="section-kicker">Noticias</p>
+            <a href="https://www.telemundo.com/noticias" target="_blank" rel="noreferrer">Ver mas</a>
+          </div>
+          <div class="news-feed-list" id="news-feed-list">
+            <article class="news-feed-item news-feed-item-feature">
+              <div class="news-feed-image news-feed-image-fallback">Noticias</div>
+              <div class="news-feed-body">
+                <p class="news-feed-source">Telemundo</p>
+                <h3>Cargando noticias en espanol...</h3>
+                <p>Estamos trayendo los titulares mas recientes.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card" id="podcast">
+          <div class="card-head">
+            <p class="section-kicker">Podcast</p>
+          </div>
+          <div class="podcast-grid">
+            <div class="podcast-panel">
+              <h3>Revive programas pasados</h3>
+              <div class="mixcloud-cta centered-cta">
+                <a class="mixcloud-button" href="https://www.mixcloud.com/Lacalientedemichigan/" target="_blank" rel="noreferrer">
+                  <span class="mixcloud-mark">M-XCLOUD</span>
+                </a>
+              </div>
+            </div>
+            <div class="podcast-panel">
+              <h3>MINGOMANIA</h3>
+              <div class="mixcloud-cta centered-cta">
+                <a class="youtube-button" href="https://www.youtube.com/@Mingomania_Music" target="_blank" rel="noreferrer">
+                  <span class="youtube-play"></span>
+                  <span class="youtube-word">YouTube</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card tracks-card" id="stats">
+          <div class="card-head">
+            <p class="section-kicker">Lo Mas Nuevo</p>
+            <a href="https://open.spotify.com/playlist/3btN64KF1FVk92GIqZm58x" target="_blank" rel="noreferrer">Abrir playlist</a>
+          </div>
+          <div class="tracks-grid">
+            <article class="track-card" data-track="dopamina" data-artist="Peso Pluma Tito Double P">
+              <span class="track-rank">01</span>
+              <div class="track-art"><span>D</span></div>
+              <div class="track-copy">
+                <h3>dopamina</h3>
+                <p>Peso Pluma, Tito Double P</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="Ya Borracho" data-artist="Herencia De Grandes">
+              <span class="track-rank">02</span>
+              <div class="track-art"><span>Y</span></div>
+              <div class="track-copy">
+                <h3>Ya Borracho</h3>
+                <p>Herencia De Grandes</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="Marlboro Rojo" data-artist="Fuerza Regida">
+              <span class="track-rank">03</span>
+              <div class="track-art"><span>M</span></div>
+              <div class="track-copy">
+                <h3>Marlboro Rojo</h3>
+                <p>Fuerza Regida</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="La Morrita" data-artist="Xavi Carin Leon">
+              <span class="track-rank">04</span>
+              <div class="track-art"><span>L</span></div>
+              <div class="track-copy">
+                <h3>La Morrita</h3>
+                <p>Xavi, Carin Leon</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="El Beneficio De La Duda" data-artist="Grupo Firme">
+              <span class="track-rank">05</span>
+              <div class="track-art"><span>E</span></div>
+              <div class="track-copy">
+                <h3>El Beneficio De La Duda</h3>
+                <p>Grupo Firme</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="Frecuencia" data-artist="Los Dareyes De La Sierra">
+              <span class="track-rank">06</span>
+              <div class="track-art"><span>F</span></div>
+              <div class="track-copy">
+                <h3>Frecuencia</h3>
+                <p>Los Dareyes De La Sierra</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="EL AMOR DE SU VIDA" data-artist="Grupo Frontera Grupo Firme">
+              <span class="track-rank">07</span>
+              <div class="track-art"><span>A</span></div>
+              <div class="track-copy">
+                <h3>EL AMOR DE SU VIDA</h3>
+                <p>Grupo Frontera, Grupo Firme</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="Mi Entorno" data-artist="Virlan Garcia">
+              <span class="track-rank">08</span>
+              <div class="track-art"><span>M</span></div>
+              <div class="track-copy">
+                <h3>Mi Entorno</h3>
+                <p>Virlan Garcia</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="HOLLYWOOD" data-artist="Peso Pluma Estevan Plazola">
+              <span class="track-rank">09</span>
+              <div class="track-art"><span>H</span></div>
+              <div class="track-copy">
+                <h3>HOLLYWOOD</h3>
+                <p>Peso Pluma, Estevan Plazola</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="El Licenciado" data-artist="Fernando Rios Roman">
+              <span class="track-rank">10</span>
+              <div class="track-art"><span>L</span></div>
+              <div class="track-copy">
+                <h3>El Licenciado</h3>
+                <p>Fernando Rios Roman</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="El Mayor de los Ranas" data-artist="Victor Valverde JR Torres">
+              <span class="track-rank">11</span>
+              <div class="track-art"><span>R</span></div>
+              <div class="track-copy">
+                <h3>El Mayor de los Ranas</h3>
+                <p>Victor Valverde, JR Torres</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="POR SUS BESOS" data-artist="Tito Double P">
+              <span class="track-rank">12</span>
+              <div class="track-art"><span>P</span></div>
+              <div class="track-copy">
+                <h3>POR SUS BESOS</h3>
+                <p>Tito Double P</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="POR EL CONTRARIO" data-artist="Becky G Angela Aguilar Leonardo Aguilar">
+              <span class="track-rank">13</span>
+              <div class="track-art"><span>C</span></div>
+              <div class="track-copy">
+                <h3>POR EL CONTRARIO</h3>
+                <p>Becky G, Angela Aguilar, Leonardo Aguilar</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="NUEVA VIDA" data-artist="Peso Pluma">
+              <span class="track-rank">14</span>
+              <div class="track-art"><span>N</span></div>
+              <div class="track-copy">
+                <h3>NUEVA VIDA</h3>
+                <p>Peso Pluma</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="Regalo De Dios" data-artist="Julion Alvarez Norteno Banda">
+              <span class="track-rank">15</span>
+              <div class="track-art"><span>R</span></div>
+              <div class="track-copy">
+                <h3>Regalo De Dios</h3>
+                <p>Julion Alvarez y su Norteno Banda</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="Y LLORO" data-artist="Junior H">
+              <span class="track-rank">16</span>
+              <div class="track-art"><span>Y</span></div>
+              <div class="track-copy">
+                <h3>Y LLORO</h3>
+                <p>Junior H</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="Cero Empatia" data-artist="Julion Alvarez Norteno Banda">
+              <span class="track-rank">17</span>
+              <div class="track-art"><span>C</span></div>
+              <div class="track-copy">
+                <h3>Cero Empatia</h3>
+                <p>Julion Alvarez y su Norteno Banda</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="Tus Mentiras" data-artist="Moy Bobadilla">
+              <span class="track-rank">18</span>
+              <div class="track-art"><span>T</span></div>
+              <div class="track-copy">
+                <h3>Tus Mentiras (En Vivo)</h3>
+                <p>Moy Bobadilla</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="Al Chile No Se" data-artist="Banda Los Sebastianes Gerardo Coronel">
+              <span class="track-rank">19</span>
+              <div class="track-art"><span>A</span></div>
+              <div class="track-copy">
+                <h3>Al Chile No Se</h3>
+                <p>Banda Los Sebastianes, Gerardo Coronel</p>
+              </div>
+            </article>
+            <article class="track-card" data-track="7-3" data-artist="Peso Pluma Tito Double P">
+              <span class="track-rank">20</span>
+              <div class="track-art"><span>7</span></div>
+              <div class="track-copy">
+                <h3>7-3</h3>
+                <p>Peso Pluma, Tito Double P</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card gallery-card" id="fotos">
+          <div class="card-head">
+            <p class="section-kicker">Fotos</p>
+            <span class="gallery-note">Galerias completas por ano</span>
+          </div>
+          <div class="slideshows">
+            <a class="slideshow-card slideshow-link" href="./eventos-2024.html" target="_blank" rel="noreferrer">
+              <div class="slideshow-head">
+                <div>
+                  <p class="section-kicker">Eventos 2024</p>
+                  <h3>Abre la galeria completa</h3>
+                </div>
+                <span class="gallery-open">Abrir</span>
+              </div>
+              <div class="slideshow-stage">
+                <img class="slideshow-image" id="slideshow-image-2024" src="./assets/cover-eventos-2024.jpg.jpg?v=20260312" alt="Eventos 2024 La Caliente de Michigan">
+                <div class="photo-overlay slideshow-overlay">
+                  <span>La Caliente de Michigan</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="slideshow-card slideshow-link" href="./eventos-2025.html" target="_blank" rel="noreferrer">
+              <div class="slideshow-head">
+                <div>
+                  <p class="section-kicker">Eventos 2025</p>
+                  <h3>Abre la galeria completa</h3>
+                </div>
+                <span class="gallery-open">Abrir</span>
+              </div>
+              <div class="slideshow-stage">
+                <img class="slideshow-image" id="slideshow-image-2025" src="./assets/cover-eventos-2025.jpg?v=20260312" alt="Eventos 2025 La Caliente de Michigan">
+                <div class="photo-overlay slideshow-overlay">
+                  <span>La Caliente de Michigan</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section class="footer-grid" id="contacto">
+          <article class="card footer-card">
+            <p class="section-kicker">Contact</p>
+            <h3>La Caliente de Michigan</h3>
+            <p><a href="mailto:lacalientedemichigan@gmail.com">lacalientedemichigan@gmail.com</a></p>
+            <p><a href="tel:+15172168476">(517) 216-8476</a></p>
+            <p>Lansing, Michigan</p>
+            <p><a href="https://radiostreaming.pro:7111/stream" target="_blank" rel="noreferrer">Stream URL</a></p>
+          </article>
+
+          <article class="card footer-card" id="privacy">
+            <p class="section-kicker">Privacy Policy</p>
+            <p>
+              <a href="https://lacalientedemichig.wixsite.com/lacalientedemichigan/privacypolicy" target="_blank" rel="noreferrer">
+                Open privacy policy
+              </a>
+            </p>
+            <p>Checa nuestras redes sociales</p>
+            <div class="social-links">
+              <a href="https://www.facebook.com/LaCalientedeMichigan" target="_blank" rel="noreferrer">Facebook</a>
+              <a href="https://www.tiktok.com/@lacalientedemichigan?is_from_webapp=1&sender_device=pc" target="_blank" rel="noreferrer">TikTok</a>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script id="sonic_js" data-port="8224" src="https://radiostreaming.pro/cp/widgets.js?r=300"></script>
+  <script>
+    (function () {
+      const player = document.getElementById("main-player");
+
+      if (!player) {
+        return;
+      }
+
+      function tryPlay() {
+        const playAttempt = player.play();
+
+        if (playAttempt && typeof playAttempt.catch === "function") {
+          playAttempt.catch(() => {
+            // Some browsers require a user gesture for audio autoplay.
+          });
+        }
+      }
+
+      window.addEventListener("load", tryPlay, { once: true });
+      document.addEventListener("click", tryPlay, { once: true });
+      document.addEventListener("touchstart", tryPlay, { once: true });
+    })();
+
+    (function () {
+      const cards = document.querySelectorAll(".track-card");
+
+      async function loadArtwork(card) {
+        const track = card.dataset.track;
+        const artist = card.dataset.artist;
+        const art = card.querySelector(".track-art");
+        const fallback = art ? art.querySelector("span") : null;
+
+        if (!track || !artist || !art) {
+          return;
+        }
+
+        const term = encodeURIComponent(`${track} ${artist}`);
+        const url = `https://itunes.apple.com/search?term=${term}&entity=song&limit=1`;
+
+        try {
+          const response = await fetch(url);
+          if (!response.ok) return;
+
+          const data = await response.json();
+          const result = data.results && data.results[0];
+          if (!result || !result.artworkUrl100) return;
+
+          const artwork = result.artworkUrl100.replace("100x100", "300x300");
+          art.style.backgroundImage = `url(${artwork})`;
+          art.style.backgroundSize = "cover";
+          art.style.backgroundPosition = "center";
+          art.style.backgroundRepeat = "no-repeat";
+
+          if (fallback) {
+            fallback.style.display = "none";
+          }
+        } catch (error) {
+          // Keep fallback if lookup fails.
+        }
+      }
+
+      cards.forEach((card) => {
+        loadArtwork(card);
+      });
+    })();
+
+    (function () {
+      const container = document.getElementById("news-feed-list");
+
+      if (!container) {
+        return;
+      }
+
+      const rssUrl = "https://news.google.com/rss/search?q=site:telemundo.com/noticias&hl=es-419&gl=US&ceid=US:es-419";
+      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+
+      fetch(apiUrl)
+        .then((response) => response.json())
+        .then((data) => {
+          if (!data.items || !data.items.length) {
+            throw new Error("No news items");
+          }
+
+          const items = data.items.slice(0, 5);
+          const cards = items.map((item, index) => {
+            const image = item.thumbnail || item.enclosure?.link || "";
+            const date = new Date(item.pubDate).toLocaleDateString("es-US", { month: "short", day: "numeric", year: "numeric" });
+            const featureClass = index === 0 ? "news-feed-item-feature" : "";
+            const imageMarkup = image
+              ? `<img class="news-feed-image" src="${image}" alt="${item.title}">`
+              : `<div class="news-feed-image news-feed-image-fallback">Telemundo</div>`;
+
+            return `
+              <article class="news-feed-item ${featureClass}">
+                ${imageMarkup}
+                <div class="news-feed-body">
+                  <p class="news-feed-source">Telemundo</p>
+                  <h3><a href="${item.link}" target="_blank" rel="noreferrer">${item.title}</a></h3>
+                  <p>${date}</p>
+                </div>
+              </article>
+            `;
+          });
+
+          while (cards.length < 5) {
+            cards.push(`
+              <article class="news-feed-item">
+                <div class="news-feed-image news-feed-image-fallback">Telemundo</div>
+                <div class="news-feed-body">
+                  <p class="news-feed-source">Telemundo</p>
+                  <h3><a href="https://www.telemundo.com/noticias" target="_blank" rel="noreferrer">Mas noticias en espanol</a></h3>
+                  <p>Visita Telemundo para seguir leyendo mas titulares.</p>
+                </div>
+              </article>
+            `);
+          }
+
+          container.innerHTML = cards.join("");
+        })
+        .catch(() => {
+          container.innerHTML = `
+            <article class="news-feed-item news-feed-item-feature">
+              <div class="news-feed-image news-feed-image-fallback">Telemundo</div>
+              <div class="news-feed-body">
+                <p class="news-feed-source">Telemundo</p>
+                <h3><a href="https://www.telemundo.com/noticias" target="_blank" rel="noreferrer">Ver noticias en Telemundo</a></h3>
+                <p>No pudimos cargar el feed automatico en este momento.</p>
+              </div>
+            </article>
+            <article class="news-feed-item">
+              <div class="news-feed-image news-feed-image-fallback">Noticias</div>
+              <div class="news-feed-body">
+                <p class="news-feed-source">Telemundo</p>
+                <h3>Noticias en espanol</h3>
+                <p>Esta seccion se actualiza sola cuando el feed responde.</p>
+              </div>
+            </article>
+            <article class="news-feed-item">
+              <div class="news-feed-image news-feed-image-fallback">Actualidad</div>
+              <div class="news-feed-body">
+                <p class="news-feed-source">Telemundo</p>
+                <h3>Informacion y comunidad</h3>
+                <p>Podemos mejorar la fuente o el estilo despues de publicar la web.</p>
+              </div>
+            </article>
+            <article class="news-feed-item">
+              <div class="news-feed-image news-feed-image-fallback">Titulares</div>
+              <div class="news-feed-body">
+                <p class="news-feed-source">Telemundo</p>
+                <h3><a href="https://www.telemundo.com/noticias" target="_blank" rel="noreferrer">Mas noticias en espanol</a></h3>
+                <p>Sigue explorando titulares y actualidad en Telemundo.</p>
+              </div>
+            </article>
+          `;
+        });
+    })();
+  </script>
+</body>
+</html>

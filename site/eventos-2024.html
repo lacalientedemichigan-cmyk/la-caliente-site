@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventos 2024 | La Caliente de Michigan</title>
+  <meta name="description" content="Galeria de eventos 2024 de La Caliente de Michigan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="site-bg"></div>
+  <div class="app-shell">
+    <main class="gallery-page">
+      <header class="gallery-page-header">
+        <a class="action-pill active" href="./index.html">Volver al inicio</a>
+        <div>
+          <h1>La Caliente de Michigan</h1>
+        </div>
+      </header>
+
+      <section class="gallery-wall" id="gallery-wall"></section>
+    </main>
+  </div>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Cerrar galeria">x</button>
+    <img class="lightbox-image" id="lightbox-image" alt="">
+    <div class="lightbox-copy">
+      <h3 id="lightbox-title"></h3>
+      <p id="lightbox-description"></p>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const photos = [
+            './eventos-pasados/Evetos%202024/353843601_133099793123947_1824691873506275126_n.jpg',
+            './eventos-pasados/Evetos%202024/410626157_253744657726126_3343243887097889082_n.jpg',
+            './eventos-pasados/Evetos%202024/410629377_253744841059441_2309670706831627339_n.jpg',
+            './eventos-pasados/Evetos%202024/410635480_253744957726096_3138567504420500753_n.jpg',
+            './eventos-pasados/Evetos%202024/410640826_253744027726189_684161730193681729_n.jpg',
+            './eventos-pasados/Evetos%202024/410655313_253744874392771_6112929397197736740_n.jpg',
+            './eventos-pasados/Evetos%202024/410658579_253744681059457_2154544261109872139_n.jpg',
+            './eventos-pasados/Evetos%202024/410667161_253743647726227_8105345780859820167_n.jpg',
+            './eventos-pasados/Evetos%202024/410670572_253744047726187_1684835311506404230_n.jpg',
+            './eventos-pasados/Evetos%202024/410674206_253744937726098_8576286891688882739_n.jpg',
+            './eventos-pasados/Evetos%202024/410677022_253744737726118_3632641993097814101_n.jpg',
+            './eventos-pasados/Evetos%202024/410690197_253744004392858_8029448739312135993_n.jpg',
+            './eventos-pasados/Evetos%202024/410690204_253745054392753_7677849716689390686_n.jpg',
+            './eventos-pasados/Evetos%202024/410690492_253745067726085_6090711718086627471_n.jpg',
+            './eventos-pasados/Evetos%202024/410692532_253745107726081_8600105607376677902_n.jpg',
+            './eventos-pasados/Evetos%202024/410699384_253743931059532_8244782343394573102_n.jpg',
+            './eventos-pasados/Evetos%202024/410701239_253745031059422_3048112837999845772_n.jpg',
+            './eventos-pasados/Evetos%202024/410713437_253745114392747_5616625170446853138_n.jpg',
+            './eventos-pasados/Evetos%202024/410713796_253744907726101_436974833942201287_n.jpg',
+            './eventos-pasados/Evetos%202024/410722995_253744747726117_725983535097012374_n.jpg',
+            './eventos-pasados/Evetos%202024/410724906_253744111059514_5563690442109871074_n.jpg',
+            './eventos-pasados/Evetos%202024/410727034_253744074392851_2122907972729747984_n.jpg',
+            './eventos-pasados/Evetos%202024/410727959_253745084392750_3800501903352642630_n.jpg',
+            './eventos-pasados/Evetos%202024/410732203_253744767726115_1550596351169090261_n.jpg',
+            './eventos-pasados/Evetos%202024/410735528_253744944392764_3127418303994038790_n.jpg',
+            './eventos-pasados/Evetos%202024/410735551_253745001059425_6814111097188949034_n.jpg',
+            './eventos-pasados/Evetos%202024/410737959_253744887726103_6846321027013521817_n.jpg',
+            './eventos-pasados/Evetos%202024/410746024_253744627726129_2986352151005372109_n.jpg',
+            './eventos-pasados/Evetos%202024/410769725_253744667726125_2141228944891802236_n.jpg',
+            './eventos-pasados/Evetos%202024/410772873_253745091059416_6903727033527670154_n.jpg',
+            './eventos-pasados/Evetos%202024/410784821_253744794392779_6049712178946348653_n.jpg',
+            './eventos-pasados/Evetos%202024/410808126_253743707726221_7932427582346837893_n.jpg',
+            './eventos-pasados/Evetos%202024/410822055_253743951059530_5820036964747656910_n.jpg',
+            './eventos-pasados/Evetos%202024/410822329_253744814392777_5439583695102839565_n.jpg',
+            './eventos-pasados/Evetos%202024/410850489_253744987726093_3960417288050877407_n.jpg',
+            './eventos-pasados/Evetos%202024/410850604_253744634392795_965700876356332688_n.jpg',
+            './eventos-pasados/Evetos%202024/410856134_253744701059455_5799069182917166768_n.jpg',
+            './eventos-pasados/Evetos%202024/410857008_253744084392850_6021510334560006484_n.jpg',
+            './eventos-pasados/Evetos%202024/410860493_253744964392762_4293652006541138532_n.jpg',
+            './eventos-pasados/Evetos%202024/410887521_253744921059433_8180624134799859955_n.jpg',
+            './eventos-pasados/Evetos%202024/410918087_253743991059526_5966147547188768063_n.jpg',
+            './eventos-pasados/Evetos%202024/410981586_253744057726186_5723416971253490823_n.jpg',
+            './eventos-pasados/Evetos%202024/410986878_253744127726179_180330093136885449_n.jpg',
+            './eventos-pasados/Evetos%202024/420178733_275944468839478_5200103918472414791_n.jpg',
+            './eventos-pasados/Evetos%202024/420179177_275944485506143_1831965960162657932_n.jpg',
+            './eventos-pasados/Evetos%202024/420193439_275944438839481_2958156644423636737_n.jpg',
+            './eventos-pasados/Evetos%202024/420200161_275944462172812_3526427028984319512_n.jpg',
+            './eventos-pasados/Evetos%202024/420280778_275944448839480_4658978551478106505_n.jpg',
+            './eventos-pasados/Evetos%202024/435264138_324623620638229_2530227792438932898_n.jpg',
+            './eventos-pasados/Evetos%202024/440356479_339353899165201_6543533391666949852_n%20(1).jpg',
+            './eventos-pasados/Evetos%202024/440356479_339353899165201_6543533391666949852_n.jpg',
+            './eventos-pasados/Evetos%202024/440811485_339354082498516_5816779434513896213_n.jpg',
+            './eventos-pasados/Evetos%202024/440811522_339354185831839_7112651968035988158_n%20(1).jpg',
+            './eventos-pasados/Evetos%202024/440811522_339354185831839_7112651968035988158_n.jpg',
+            './eventos-pasados/Evetos%202024/440815645_339353769165214_178979256563479582_n.jpg',
+            './eventos-pasados/Evetos%202024/440815664_339353815831876_3396295382788160130_n.jpg',
+            './eventos-pasados/Evetos%202024/440816528_339354252498499_1975341714317319656_n.jpg',
+            './eventos-pasados/Evetos%202024/440846199_339354062498518_5442735863535917694_n.jpg',
+            './eventos-pasados/Evetos%202024/440858991_339354105831847_6941197782247923060_n.jpg',
+            './eventos-pasados/Evetos%202024/440861143_339354149165176_7053164357231508222_n.jpg',
+            './eventos-pasados/Evetos%202024/440868574_339354229165168_8128764841919106543_n.jpg',
+            './eventos-pasados/Evetos%202024/440870201_339354132498511_1294252593081089723_n.jpg',
+            './eventos-pasados/Evetos%202024/440881253_339354205831837_9187773319178680151_n.jpg',
+            './eventos-pasados/Evetos%202024/441408487_352236327876958_8848566166202547784_n.jpg',
+            './eventos-pasados/Evetos%202024/444153124_358077293959528_5040614130993089877_n.jpg',
+            './eventos-pasados/Evetos%202024/444192061_358077233959534_1513397583639576679_n.jpg',
+            './eventos-pasados/Evetos%202024/444213403_358077107292880_4211402399510199299_n.jpg',
+            './eventos-pasados/Evetos%202024/444780846_358077160626208_4025107407799914467_n.jpg',
+            './eventos-pasados/Evetos%202024/445000825_358077263959531_6581963208462669614_n.jpg',
+            './eventos-pasados/Evetos%202024/445004036_358034643963793_3085762251652087325_n.jpg',
+            './eventos-pasados/Evetos%202024/447282228_366408003126457_3944612774687405948_n.jpg',
+            './eventos-pasados/Evetos%202024/447292351_366407829793141_6017575450939148417_n.jpg',
+            './eventos-pasados/Evetos%202024/447506994_366407956459795_8175034791705993563_n.jpg',
+            './eventos-pasados/Evetos%202024/447599254_366407939793130_1164333953862393055_n.jpg',
+            './eventos-pasados/Evetos%202024/448001357_366300203137237_8437877828443372048_n.jpg',
+            './eventos-pasados/Evetos%202024/448003862_366300299803894_7701546472033036691_n.jpg',
+            './eventos-pasados/Evetos%202024/448026591_366300353137222_486441045027311832_n.jpg',
+            './eventos-pasados/Evetos%202024/448034080_366888566411734_4753443232252197691_n.jpg',
+            './eventos-pasados/Evetos%202024/448035283_366917999742124_1332184304997380150_n.jpg',
+            './eventos-pasados/Evetos%202024/448059675_366300593137198_6601620284557032751_n.jpg',
+            './eventos-pasados/Evetos%202024/448062647_366888476411743_8134553524698364341_n.jpg',
+            './eventos-pasados/Evetos%202024/448471535_373523062414951_4632927885304194068_n.jpg',
+            './eventos-pasados/Evetos%202024/448657165_373524062414851_6291964344599026997_n.jpg',
+            './eventos-pasados/Evetos%202024/448751385_373523312414926_3984904056054720798_n.jpg',
+            './eventos-pasados/Evetos%202024/448789114_373523649081559_933245213671784421_n.jpg',
+            './eventos-pasados/Evetos%202024/448790633_373523239081600_6131948865634768137_n.jpg'
+      ];
+
+      const gallery = document.getElementById("gallery-wall");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = document.getElementById("lightbox-image");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxDescription = document.getElementById("lightbox-description");
+      const lightboxClose = document.getElementById("lightbox-close");
+
+      photos.forEach((src, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "gallery-shot";
+        button.dataset.full = src;
+        button.dataset.title = `La Caliente de Michigan`;
+        button.dataset.description = ``;
+        button.innerHTML = `<img src="${src}" alt="Eventos 2024 ${index + 1}">`;
+        gallery.appendChild(button);
+      });
+
+      gallery.addEventListener("click", (event) => {
+        const button = event.target.closest(".gallery-shot");
+
+        if (!button) {
+          return;
+        }
+
+        lightboxImage.src = button.dataset.full;
+        lightboxImage.alt = button.dataset.title || "Foto";
+        lightboxTitle.textContent = button.dataset.title || "La Caliente de Michigan";
+        lightboxDescription.textContent = "";
+        lightbox.showModal();
+      });
+
+      lightboxClose.addEventListener("click", () => lightbox.close());
+      lightbox.addEventListener("click", (event) => {
+        const box = lightbox.getBoundingClientRect();
+        const clickedOutside =
+          event.clientX < box.left ||
+          event.clientX > box.right ||
+          event.clientY < box.top ||
+          event.clientY > box.bottom;
+
+        if (clickedOutside) {
+          lightbox.close();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

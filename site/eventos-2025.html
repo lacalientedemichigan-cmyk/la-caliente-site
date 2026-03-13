@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventos 2025 | La Caliente de Michigan</title>
+  <meta name="description" content="Galeria de eventos 2025 de La Caliente de Michigan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="site-bg"></div>
+  <div class="app-shell">
+    <main class="gallery-page">
+      <header class="gallery-page-header">
+        <a class="action-pill active" href="./index.html">Volver al inicio</a>
+        <div>
+          <h1>La Caliente de Michigan</h1>
+        </div>
+      </header>
+
+      <section class="gallery-wall" id="gallery-wall"></section>
+    </main>
+  </div>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Cerrar galeria">x</button>
+    <img class="lightbox-image" id="lightbox-image" alt="">
+    <div class="lightbox-copy">
+      <h3 id="lightbox-title"></h3>
+      <p id="lightbox-description"></p>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const photos = [
+            './eventos-pasados/Eventos%202025/IMG_1743.jpg',
+            './eventos-pasados/Eventos%202025/IMG_1744.jpg',
+            './eventos-pasados/Eventos%202025/IMG_1745.jpg',
+            './eventos-pasados/Eventos%202025/IMG_1747.jpg',
+            './eventos-pasados/Eventos%202025/IMG_1749.jpg',
+            './eventos-pasados/Eventos%202025/IMG_1751.jpg',
+            './eventos-pasados/Eventos%202025/IMG_1752.jpg',
+            './eventos-pasados/Eventos%202025/IMG_1753.jpg',
+            './eventos-pasados/Eventos%202025/IMG_1754.jpg',
+            './eventos-pasados/Eventos%202025/IMG_1755.jpg',
+            './eventos-pasados/Eventos%202025/IMG_2791.jpg',
+            './eventos-pasados/Eventos%202025/IMG_2793.jpg',
+            './eventos-pasados/Eventos%202025/IMG_2826.jpg',
+            './eventos-pasados/Eventos%202025/IMG_2964.jpg',
+            './eventos-pasados/Eventos%202025/IMG_2965.jpg',
+            './eventos-pasados/Eventos%202025/IMG_2966.jpg',
+            './eventos-pasados/Eventos%202025/IMG_2967.jpg',
+            './eventos-pasados/Eventos%202025/IMG_2968.jpg',
+            './eventos-pasados/Eventos%202025/IMG_2969.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3091.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3092.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3094.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3095.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3096.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3097.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3098.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3099.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3100.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3101.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3102.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3103.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3104.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3105.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3106.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3107.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3108.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3109.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3110.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3114.JPG',
+            './eventos-pasados/Eventos%202025/IMG_3162.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3624.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3629.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3714.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3805.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3806.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3807.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3808.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3809.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3810.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3811.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3812.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3813.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3814.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3815.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3816.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3817.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3818.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3819.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3820.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3821.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3822.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3823.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3824.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3825.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3826.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3827.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3828.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3829.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3830.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3831.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3861.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3970.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3971.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3972.jpg',
+            './eventos-pasados/Eventos%202025/IMG_3974.jpg',
+            './eventos-pasados/Eventos%202025/IMG_4376.jpg',
+            './eventos-pasados/Eventos%202025/IMG_4786.jpg',
+            './eventos-pasados/Eventos%202025/IMG_4787.jpg',
+            './eventos-pasados/Eventos%202025/IMG_4789.jpg',
+            './eventos-pasados/Eventos%202025/IMG_4790.jpg',
+            './eventos-pasados/Eventos%202025/IMG_4791.jpg',
+            './eventos-pasados/Eventos%202025/IMG_4792.jpg',
+            './eventos-pasados/Eventos%202025/IMG_4793.jpg',
+            './eventos-pasados/Eventos%202025/IMG_4794.jpg',
+            './eventos-pasados/Eventos%202025/IMG_4819.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5304.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5305.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5306.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5307.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5308.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5309.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5310.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5311.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5312.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5314.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5316.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5317.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5321.JPG',
+            './eventos-pasados/Eventos%202025/IMG_5508.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5509.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5516.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5517.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5551.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5552.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5553.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5555.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5556.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5557.jpg',
+            './eventos-pasados/Eventos%202025/IMG_5558.jpg',
+            './eventos-pasados/Eventos%202025/57B584B4-2F57-4613-8977-A12574DF6447.JPG',
+            './eventos-pasados/Eventos%202025/5CA325DC-5BEE-4DA9-BFAF-6594CBF9CE02.JPG',
+            './eventos-pasados/Eventos%202025/aa359b6c-f6ef-47e0-b4ca-26a6ce7782cb.JPG',
+            './eventos-pasados/Eventos%202025/F3CF3859-6838-4108-BB6C-8D3A28D9395B.jpg',
+            './eventos-pasados/Eventos%202025/fff9f459-51dd-4ba6-8de1-9eb3f61560e9.JPG',
+            './eventos-pasados/Eventos%202025/2f2a431c-60b3-481a-bcf6-6edceda98811.JPG'
+      ];
+
+      const gallery = document.getElementById("gallery-wall");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = document.getElementById("lightbox-image");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxDescription = document.getElementById("lightbox-description");
+      const lightboxClose = document.getElementById("lightbox-close");
+
+      photos.forEach((src, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "gallery-shot";
+        button.dataset.full = src;
+        button.dataset.title = `La Caliente de Michigan`;
+        button.dataset.description = ``;
+        button.innerHTML = `<img src="${src}" alt="Eventos 2025 ${index + 1}">`;
+        gallery.appendChild(button);
+      });
+
+      gallery.addEventListener("click", (event) => {
+        const button = event.target.closest(".gallery-shot");
+
+        if (!button) {
+          return;
+        }
+
+        lightboxImage.src = button.dataset.full;
+        lightboxImage.alt = button.dataset.title || "Foto";
+        lightboxTitle.textContent = button.dataset.title || "La Caliente de Michigan";
+        lightboxDescription.textContent = "";
+        lightbox.showModal();
+      });
+
+      lightboxClose.addEventListener("click", () => lightbox.close());
+      lightbox.addEventListener("click", (event) => {
+        const box = lightbox.getBoundingClientRect();
+        const clickedOutside =
+          event.clientX < box.left ||
+          event.clientX > box.right ||
+          event.clientY < box.top ||
+          event.clientY > box.bottom;
+
+        if (clickedOutside) {
+          lightbox.close();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
