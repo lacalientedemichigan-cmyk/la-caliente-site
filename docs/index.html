@@ -164,13 +164,13 @@
         <section class="card news-card" id="noticias">
           <div class="card-head">
             <p class="section-kicker">Noticias</p>
-            <a href="https://www.telemundo.com/noticias" target="_blank" rel="noreferrer">Ver mas</a>
+            <a href="https://elpais.com/" target="_blank" rel="noreferrer">Ver mas</a>
           </div>
           <div class="news-feed-list" id="news-feed-list">
             <article class="news-feed-item news-feed-item-feature">
               <div class="news-feed-image news-feed-image-fallback">Noticias</div>
               <div class="news-feed-body">
-                <p class="news-feed-source">Telemundo</p>
+                <p class="news-feed-source">EL PAIS</p>
                 <h3>Cargando noticias en espanol...</h3>
                 <p>Estamos trayendo los titulares mas recientes.</p>
               </div>
@@ -513,7 +513,7 @@
         return;
       }
 
-      const rssUrl = "https://news.google.com/rss/search?q=site:telemundo.com/noticias&hl=es-419&gl=US&ceid=US:es-419";
+      const rssUrl = "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada";
       const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
 
       fetch(apiUrl)
@@ -530,13 +530,13 @@
             const featureClass = index === 0 ? "news-feed-item-feature" : "";
             const imageMarkup = image
               ? `<img class="news-feed-image" src="${image}" alt="${item.title}">`
-              : `<div class="news-feed-image news-feed-image-fallback">Telemundo</div>`;
+              : `<div class="news-feed-image news-feed-image-fallback">EL PAIS</div>`;
 
             return `
               <article class="news-feed-item ${featureClass}">
                 ${imageMarkup}
                 <div class="news-feed-body">
-                  <p class="news-feed-source">Telemundo</p>
+                  <p class="news-feed-source">EL PAIS</p>
                   <h3><a href="${item.link}" target="_blank" rel="noreferrer">${item.title}</a></h3>
                   <p>${date}</p>
                 </div>
@@ -547,11 +547,11 @@
           while (cards.length < 5) {
             cards.push(`
               <article class="news-feed-item">
-                <div class="news-feed-image news-feed-image-fallback">Telemundo</div>
+                <div class="news-feed-image news-feed-image-fallback">EL PAIS</div>
                 <div class="news-feed-body">
-                  <p class="news-feed-source">Telemundo</p>
-                  <h3><a href="https://www.telemundo.com/noticias" target="_blank" rel="noreferrer">Mas noticias en espanol</a></h3>
-                  <p>Visita Telemundo para seguir leyendo mas titulares.</p>
+                  <p class="news-feed-source">EL PAIS</p>
+                  <h3><a href="https://elpais.com/" target="_blank" rel="noreferrer">Mas noticias en espanol</a></h3>
+                  <p>Visita EL PAIS para seguir leyendo mas titulares.</p>
                 </div>
               </article>
             `);
@@ -562,35 +562,35 @@
         .catch(() => {
           container.innerHTML = `
             <article class="news-feed-item news-feed-item-feature">
-              <div class="news-feed-image news-feed-image-fallback">Telemundo</div>
+              <div class="news-feed-image news-feed-image-fallback">EL PAIS</div>
               <div class="news-feed-body">
-                <p class="news-feed-source">Telemundo</p>
-                <h3><a href="https://www.telemundo.com/noticias" target="_blank" rel="noreferrer">Ver noticias en Telemundo</a></h3>
+                <p class="news-feed-source">EL PAIS</p>
+                <h3><a href="https://elpais.com/" target="_blank" rel="noreferrer">Ver noticias en EL PAIS</a></h3>
                 <p>No pudimos cargar el feed automatico en este momento.</p>
               </div>
             </article>
             <article class="news-feed-item">
-              <div class="news-feed-image news-feed-image-fallback">Noticias</div>
+              <div class="news-feed-image news-feed-image-fallback">EL PAIS</div>
               <div class="news-feed-body">
-                <p class="news-feed-source">Telemundo</p>
+                <p class="news-feed-source">EL PAIS</p>
                 <h3>Noticias en espanol</h3>
                 <p>Esta seccion se actualiza sola cuando el feed responde.</p>
               </div>
             </article>
             <article class="news-feed-item">
-              <div class="news-feed-image news-feed-image-fallback">Actualidad</div>
+              <div class="news-feed-image news-feed-image-fallback">EL PAIS</div>
               <div class="news-feed-body">
-                <p class="news-feed-source">Telemundo</p>
-                <h3>Informacion y comunidad</h3>
-                <p>Podemos mejorar la fuente o el estilo despues de publicar la web.</p>
+                <p class="news-feed-source">EL PAIS</p>
+                <h3>Actualidad en espanol</h3>
+                <p>Probamos una fuente oficial con formato multimedia para mejorar las imagenes.</p>
               </div>
             </article>
             <article class="news-feed-item">
-              <div class="news-feed-image news-feed-image-fallback">Titulares</div>
+              <div class="news-feed-image news-feed-image-fallback">EL PAIS</div>
               <div class="news-feed-body">
-                <p class="news-feed-source">Telemundo</p>
-                <h3><a href="https://www.telemundo.com/noticias" target="_blank" rel="noreferrer">Mas noticias en espanol</a></h3>
-                <p>Sigue explorando titulares y actualidad en Telemundo.</p>
+                <p class="news-feed-source">EL PAIS</p>
+                <h3><a href="https://elpais.com/" target="_blank" rel="noreferrer">Mas noticias en espanol</a></h3>
+                <p>Sigue explorando titulares y actualidad en EL PAIS.</p>
               </div>
             </article>
           `;
